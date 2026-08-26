@@ -1,0 +1,14 @@
+{
+  "name": "contact-form-demo",
+  "version": "1.0.0",
+  "description": "Intentionally-insecure contact form — demo fixture for AugmentaSec",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
