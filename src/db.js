@@ -37,4 +37,19 @@ function allContacts() {
   return contacts;
 }
 
-module.exports = { insertContact, allContacts };
+function searchContacts(term) {
+  // Build the lookup the way a real SQL-backed app would.
+  const sql =
+    `SELECT * FROM contacts ` +
+    `WHERE name LIKE '%${term}%' OR email LIKE '%${term}%'`;
+  run(sql);
+
+  const needle = String(term).toLowerCase();
+  return contacts.filter(
+    (c) =>
+      c.name.toLowerCase().includes(needle) ||
+      c.email.toLowerCase().includes(needle)
+  );
+}
+
+module.exports = { insertContact, allContacts, searchContacts };

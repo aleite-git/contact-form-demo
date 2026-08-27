@@ -43,6 +43,8 @@ this is a **public route handling PII**:
 | No rate limiting on a public write endpoint | `src/server.js` |
 | Bulk PII exposed behind a weak, hardcoded token compared with `!==` | `src/server.js` — `GET /contacts` |
 | Hardcoded secret (`ADMIN_TOKEN`) instead of an env var | `src/config.js` |
+| SQL-injection-shaped search built from unvalidated query input | `src/db.js` — `searchContacts`, `src/server.js` — `GET /search` |
+| Public search endpoint returns bulk PII with no auth | `src/server.js` — `GET /search` |
 
 ## Demo flow
 
