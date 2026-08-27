@@ -5,7 +5,7 @@
 
 const express = require('express');
 const path = require('path');
-const { insertContact, allContacts } = require('./db');
+const { insertContact, allContacts, searchContacts } = require('./db');
 const { ADMIN_TOKEN } = require('./config');
 
 const app = express();
@@ -29,6 +29,13 @@ app.get('/contacts', (req, res) => {
     return res.status(401).json({ error: 'unauthorized' });
   }
   res.json(allContacts());
+});
+
+// Public search over stored contacts.
+app.get('/search', (req, res) => {
+  const term = req.query.q || '';
+  const results = searchContacts(term);
+  res.json({ count: results.length, results });
 });
 
 const PORT = process.env.PORT || 3000;
