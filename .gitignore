@@ -1,2 +1,16 @@
 node_modules/
+
+# Environment / secrets
 .env
+.env.*
+*.local
+
+# Python virtualenvs
+.venv/
+venv/
+
+# Local tooling output
+.augmenta-sec/
+
+# OS files
+.DS_Store
